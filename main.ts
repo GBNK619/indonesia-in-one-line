@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,4 +18,12 @@ const outPath = join(outputDir, "entry.txt");
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(outPath, LINE, "utf8");
+
+// Read the file back and verify it holds exactly the line we wrote.
+const written = readFileSync(outPath, "utf8");
+if (written !== LINE) {
+  throw new Error(
+    `entry.txt mismatch: expected ${LINE.length} characters, got ${written.length}`,
+  );
+}
 console.log(`Wrote ${LINE.length} characters to ${outPath}`);
